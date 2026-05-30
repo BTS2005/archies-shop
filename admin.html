@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - ARCHIES TOYS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <h1>Admin Panel</h1>
+            <p>ARCHIES TOYS & GIFT GALLERY KURNOOL</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Customer Orders</h2>
+        <button onclick="loadOrders()" class="btn-refresh">Refresh List</button>
+        
+        <table id="orders-table">
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Customer Name</th>
+                    <th>Phone Number</th>
+                    <th>Delivery Address</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- Orders will appear here -->
+            </tbody>
+        </table>
+        <p id="no-orders" style="display:none; text-align:center;">No orders found.</p>
+    </div>
+
+    <script>
+        function loadOrders() {
+            const tbody = document.getElementById('table-body');
+            const noOrders = document.getElementById('no-orders');
+            tbody.innerHTML = "";
+
+            let orders = JSON.parse(localStorage.getItem('archiesOrders')) || [];
+
+            if (orders.length === 0) {
+                noOrders.style.display = "block";
+            } else {
+                noOrders.style.display = "none";
+                orders.forEach(order => {
+                    const row = `
+                        <tr>
+                            <td>${order.itemName}</td>
+                            <td>${order.name}</td>
+                            <td>${order.phone}</td>
+                            <td>${order.address}</td>
+                            <td>${order.date}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            }
+        }
+
+        // Load immediately on open
+        loadOrders();
+    </script>
+</body>
+</html>

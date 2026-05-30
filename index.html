@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIES TOYS & GIFT GALLERY KURNOOL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="contact-bar">
+            <span>Order via Call: <strong>9052255770</strong></span>
+        </div>
+        <div class="logo-section">
+            <h1>ARCHIES TOYS & GIFT GALLERY KURNOOL</h1>
+            <p>Your one-stop shop for Gifts & Toys</p>
+        </div>
+    </header>
+
+    <!-- Product Grid -->
+    <div class="container">
+        <h2>Our Products</h2>
+        <div class="product-grid" id="product-list">
+            <!-- Products will be injected here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Order Modal / Form -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>Confirm Order</h3>
+            <p id="selected-item-name" class="item-title"></p>
+            
+            <form id="order-form">
+                <input type="hidden" id="item-id">
+                
+                <label>Your Name:</label>
+                <input type="text" id="customer-name" required placeholder="Enter your name">
+                
+                <label>Phone Number:</label>
+                <input type="tel" id="customer-phone" required placeholder="Enter phone number">
+                
+                <label>Delivery Address:</label>
+                <textarea id="customer-address" rows="3" required placeholder="Enter full address"></textarea>
+                
+                <button type="submit" class="btn-submit">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            { id: 1, name: "Soft Teddy Bear", price: "₹450", img: "https://via.placeholder.com/150/d32f2f/ffffff?text=Teddy" },
+            { id: 2, name: "Remote Control Car", price: "₹1200", img: "https://via.placeholder.com/150/d32f2f/ffffff?text=Car" },
+            { id: 3, name: "Gift Hamper", price: "₹800", img: "https://via.placeholder.com/150/d32f2f/ffffff?text=Hamper" },
+            { id: 4, name: "Toy Doll", price: "₹350", img: "https://via.placeholder.com/150/d32f2f/ffffff?text=Doll" },
+            { id: 5, name: " Wooden Puzzle", price: "₹200", img: "https://via.placeholder.com/150/d32f2f/ffffff?text=Puzzle" },
+            { id: 6, name: "Party Decor Set", price: "₹500", img: "https://via.placeholder.com/150/d32f2f/ffffff?text=Decor" },
+        ];
+
+        // Render Products
+        const productContainer = document.getElementById('product-list');
+        products.forEach(prod => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${prod.img}" alt="${prod.name}">
+                <h3>${prod.name}</h3>
+                <p class="price">${prod.price}</p>
+                <button onclick="openOrder(${prod.id})" class="btn-buy">Order Now</button>
+            `;
+            productContainer.appendChild(card);
+        });
+
+        // Modal Functions
+        const modal = document.getElementById('order-modal');
+
+        function openOrder(id) {
+            const product = products.find(p => p.id === id);
+            document.getElementById('item-id').value = product.id;
+            document.getElementById('selected-item-name').innerText = "Item: " + product.name;
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Handle Form Submission
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const order = {
+                itemId: document.getElementById('item-id').value,
+                itemName: document.getElementById('selected-item-name').innerText,
+                name: document.getElementById('customer-name').value,
+                phone: document.getElementById('customer-phone').value,
+                address: document.getElementById('customer-address').value,
+                date: new Date().toLocaleString()
+            };
+
+            // Save to LocalStorage
+            let orders = JSON.parse(localStorage.getItem('archiesOrders')) || [];
+            orders.push(order);
+            localStorage.setItem('archiesOrders', JSON.stringify(orders));
+
+            alert("Order Saved! Please call 9052255770 to confirm and make payment.");
+            closeModal();
+            document.getElementById('order-form').reset();
+        });
+    </script>
+</body>
+</html>

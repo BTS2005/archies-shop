@@ -1,0 +1,165 @@
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Color Palette */
+:root {
+    --primary-red: #D32F2F; /* Rich Red */
+    --light-white: #FFF;
+    --dark-text: #333;
+}
+
+/* Header */
+header {
+    background-color: var(--primary-red);
+    color: var(--light-white);
+    padding: 20px;
+    text-align: center;
+}
+
+.logo-section h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.contact-bar {
+    background-color: #b71c1c; /* Darker red */
+    padding: 10px;
+    font-size: 18px;
+}
+
+/* Main Container */
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 10px;
+    text-align: center;
+}
+
+h2 {
+    color: var(--primary-red);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-red);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Product Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    border: 2px solid var(--primary-red);
+    padding: 15px;
+    background-color: var(--light-white);
+    border-radius: 8px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border: 1px solid var(--primary-red);
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--primary-red);
+    margin: 10px 0;
+}
+
+/* Buttons */
+.btn-buy, .btn-submit, .btn-refresh {
+    background-color: var(--primary-red);
+    color: var(--light-white);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.btn-buy:hover, .btn-submit:hover {
+    background-color: #b71c1c;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(211, 47, 47, 0.5); /* Red tint overlay */
+}
+
+.modal-content {
+    background-color: var(--light-white);
+    margin: 10% auto;
+    padding: 20px;
+    border: 2px solid var(--primary-red);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--primary-red);
+}
+
+/* Form Styles */
+form label {
+    display: block;
+    margin-top: 10px;
+    color: var(--primary-red);
+    font-weight: bold;
+    text-align: left;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid var(--primary-red);
+    border-radius: 4px;
+}
+
+/* Table Styles for Admin */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid var(--primary-red);
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-red);
+    color: var(--light-white);
+}
+
+tr:nth-child(even) {
+    background-color: #ffebee; /* Very light red */
+}
